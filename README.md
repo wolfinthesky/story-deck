@@ -91,6 +91,7 @@ Open `../my-deck/example-co-story-deck.html` in Chrome. Arrow keys step through;
 ## Making a deck yours
 
 - **Order and pick slides** in `SCENES` in `deck.py`: `S(id, use="<case>/<scene>")`.
+- **Move a shared scene into one of your cases** per slide: `S(..., case="<case>")`. A scene keeps the case its `scene.py` names unless the slide says otherwise, so one scene can serve decks with different cases.
 - **Change words** per slide: `S(..., label=..., q=..., claim=..., cap=...)` for the footer label, the question it answers, the headline and the caption; `text={field: value}` for a scene's own fields (listed in its `scene.py` `TEXT`). `{name}`, `{first}`, `{title}`, `{company}` and `{team}` fill in from `AUDIENCE`.
 - **Notes** go in `notes.py`, one step per key press: `P` is spoken, `D` is detail you know but don't say, `Q` is a question heading. `emphasis.py` lists phrases the teleprompter bolds; the build stops if one isn't in the notes.
 - **A case** is a folder with `case.py` (name, card text, recap), `case.js` (its animated vignette, drawn in a 400 by 210 frame) and `case.css` (its colors). **A scene** is a folder with `scene.py` (defaults: label, question, headline, text fields, notes) and usually `scene.js`, which registers `Scene.def(id, { build, anim, enter, state, frag })`. The engine calls scenes only through that object.

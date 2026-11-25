@@ -71,7 +71,7 @@ EX = decks()[SEED_DECK]
 
 
 def seeds(deck_py):
-    """Five deliberate mistakes, each made in this deck's own deck.py: (name, old, new, what the error must name)."""
+    """Six deliberate mistakes, each made in this deck's own deck.py: (name, old, new, what the error must name)."""
     use = re.search(r"use=(['\"])([\w/-]+)\1", deck_py)
     field = re.search(r"text=\{(['\"])(\w+)\1", deck_py)
     cases_line = re.search(r"^CASES = (\[.*?\])", deck_py, re.M)
@@ -84,6 +84,7 @@ def seeds(deck_py):
         ("unknown text field", field.group(0), field.group(0)[:-1] + "zz" + field.group(1), field.group(2) + "zz"),
         ("case not in CASES", cases_line.group(0), "CASES = " + repr(ast.literal_eval(cases_line.group(1))[:-1]), last),
         ("engine version", engine.group(0), f"ENGINE = {int(engine.group(1)) - 1}", "Migration:"),
+        ("slide case not in CASES", use.group(0), use.group(0) + ', case="zz-missing"', "zz-missing"),
         ("forbidden text", forbid.group(0), "FORBID = " + repr(ast.literal_eval(forbid.group(1)) + [title]), "deck.py:"),
     ]
 

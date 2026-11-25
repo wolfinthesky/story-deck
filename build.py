@@ -114,8 +114,8 @@ for s in deck["SCENES"]:
     extra = sorted(set(s.get("text", {})) - set(text))
     if extra: fail(f"scene {s['id']!r} overrides text fields {extra}; {use!r} has {sorted(text) or 'none'}")
     text.update(copy.deepcopy(s.get("text", {})))
-    case = sc.get("CASE")
-    if case and case not in CASES: fail(f"scene {s['id']!r} ({use}) belongs to case {case!r}; add it to CASES")
+    case = s.get("case", sc.get("CASE"))  # a slide may move a shared scene into one of this deck's cases: S(..., case="x")
+    if case and case not in CASES: fail(f"scene {s['id']!r} ({use}) belongs to case {case!r}; add it to CASES or set case= on the slide")
     notes = NOTES.get(s["id"], fill(sc.get("NOTES")) or [])
     emph = s.get("emph", EMPH.get(s["id"], fill(sc.get("EMPH") or [])))
     inst.append(dict(id=s["id"], use=use, code=code, case=case, text=fill(text), notes=notes, emph=emph,

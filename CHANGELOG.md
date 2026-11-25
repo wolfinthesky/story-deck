@@ -2,6 +2,10 @@
 
 One section per version. MAJOR: a deck or scene must change (starts with a `Migration:` line). MINOR: new engine feature, decks unaffected. PATCH: a fix. Every change bumps `VERSION`, adds a line here, and runs `check.py`.
 
+## 2.4.0
+
+- Build: a slide can set its own case, `S(..., case="x")`, overriding the case in the scene's `scene.py`, so a scene in a shared library serves decks whose cases differ. `check.py` seeds a slide case missing from `CASES`.
+
 ## 2.3.0
 
 First public release.
